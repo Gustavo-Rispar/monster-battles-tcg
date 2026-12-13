@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'mbtcg-shell-v301';
+const CACHE_SHELL = 'mbtcg-shell-v302';
 const CACHE_MEDIA = 'mbtcg-media-v252';
 
 const PRECACHE_URLS = [
@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
   './index.html',
   './catalogo_hidden_abilities.html',
   './manifest.webmanifest',
-  './css/native_app.css',
+  './css/native_app.css?v=302',
   './data/apk_game_data.js',
   './data/i18n.js',
   './js/audio_engine.js',
