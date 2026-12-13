@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
+<!-- $TexturePacker:SmartUpdate:b772f9f93d05438216227d09a99ade1b:5e56d3844ddda9629c2871428931c795:0afdae6d27a46d858afba2ecf0ebcd68$ -->
+<TextureAtlas imagePath="common.png" width="2048" height="2048">
+    <SubTexture name="accept_button_down" x="2" y="1712" width="312" height="111"/>
+    <SubTexture name="accept_button_up" x="2" y="1712" width="312" height="111"/>
+    <SubTexture name="close_button_down" x="122" y="1592" width="103" height="104" frameX="-39" frameY="0" frameWidth="142" frameHeight="149"/>
+    <SubTexture name="close_button_up" x="122" y="1592" width="103" height="104" frameX="-39" frameY="0" frameWidth="142" frameHeight="149"/>
+    <SubTexture name="cross_promotion_button_fantasy" x="2" y="2" width="646" height="604"/>
+    <SubTexture name="cross_promotion_button_mythologies" x="650" y="2" width="646" height="604"/>
+    <SubTexture name="cross_promotion_button_starquest" x="1298" y="2" width="646" height="604"/>
+    <SubTexture name="cross_promotion_button_ww2" x="2" y="630" width="646" height="604"/>
+    <SubTexture name="facebook_icon_share_small" x="227" y="1588" width="49" height="60" frameX="-5" frameY="0" frameWidth="60" frameHeight="60"/>
+    <SubTexture name="facebook_icon_small" x="1946" y="2" width="74" height="125" frameX="-36" frameY="-19" frameWidth="150" frameHeight="150"/>
+    <SubTexture name="fb_button_up" x="130" y="1463" width="527" height="94"/>
+    <SubTexture name="internet_off" x="1946" y="314" width="59" height="59" frameX="-1" frameY="-1" frameWidth="60" frameHeight="60"/>
+    <SubTexture name="internet_on" x="1946" y="253" width="60" height="59" frameX="0" frameY="-1" frameWidth="60" frameHeight="60"/>
+    <SubTexture name="offline_led" x="2008" y="129" width="30" height="30"/>
+    <SubTexture name="online_led" x="2008" y="161" width="30" height="30"/>
+    <SubTexture name="settings_button" x="2" y="1592" width="118" height="118" frameX="-3" frameY="-3" frameWidth="124" frameHeight="124"/>
+    <SubTexture name="settings_icon" x="2" y="1463" width="126" height="127" frameX="-11" frameY="-9" frameWidth="148" frameHeight="143"/>
+    <SubTexture name="shimmer" x="2" y="1236" width="316" height="225" frameX="-84" frameY="0" frameWidth="480" frameHeight="225"/>
+    <SubTexture name="spinner_mini_black" x="1946" y="129" width="60" height="60"/>
+    <SubTexture name="spinner_mini_white" x="1946" y="191" width="60" height="60"/>
+    <SubTexture name="sync_loading_00" x="2" y="608" width="54" height="19" frameX="-24" frameY="-42" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_01" x="298" y="1559" width="54" height="23" frameX="-24" frameY="-40" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_02" x="186" y="1559" width="54" height="27" frameX="-24" frameY="-38" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_03" x="2002" y="412" width="40" height="31" frameX="-24" frameY="-36" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_04" x="2" y="1957" width="54" height="37" frameX="-24" frameY="-33" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_05" x="2" y="1872" width="54" height="41" frameX="-24" frameY="-31" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_06" x="334" y="1584" width="54" height="45" frameX="-24" frameY="-29" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_07" x="1946" y="375" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_08" x="1946" y="426" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_09" x="1946" y="477" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_10" x="1946" y="528" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_11" x="1946" y="579" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_12" x="227" y="1650" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_13" x="278" y="1586" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_14" x="283" y="1637" width="54" height="49" frameX="-24" frameY="-27" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_15" x="2" y="1825" width="54" height="45" frameX="-24" frameY="-29" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_16" x="2" y="1915" width="54" height="40" frameX="-24" frameY="-31" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_17" x="2002" y="375" width="40" height="35" frameX="-38" frameY="-34" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_18" x="130" y="1559" width="54" height="29" frameX="-24" frameY="-37" frameWidth="103" frameHeight="103"/>
+    <SubTexture name="sync_loading_19" x="242" y="1559" width="54" height="25" frameX="-24" frameY="-39" frameWidth="103" frameHeight="103"/>
+</TextureAtlas>

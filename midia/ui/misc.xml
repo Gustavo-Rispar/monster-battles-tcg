@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with TexturePacker http://www.codeandweb.com/texturepacker-->
+<!-- $TexturePacker:SmartUpdate:a7fa3c79119df262865a8e07f867c6f9:b90b5629fa7b86923c5a70127844688f:9793f997d07922d54458ad6434646497$ -->
+<TextureAtlas imagePath="misc.png">
+    <SubTexture name="bg_trainer_center" x="471" y="296" width="2" height="233"/>
+    <SubTexture name="bg_trainer_left" x="179" y="2" width="94" height="233"/>
+    <SubTexture name="button_deck_active_center" x="465" y="296" width="2" height="290"/>
+    <SubTexture name="button_deck_active_left" x="459" y="2" width="38" height="290"/>
+    <SubTexture name="button_deck_disabled_center" x="459" y="296" width="2" height="290"/>
+    <SubTexture name="button_deck_disabled_left" x="135" y="2" width="38" height="290"/>
+    <SubTexture name="button_deck_normal_center" x="507" y="1057" width="2" height="290"/>
+    <SubTexture name="button_deck_normal_left" x="137" y="1709" width="38" height="290"/>
+    <SubTexture name="daily_info_panel_center" x="131" y="1709" width="2" height="321" frameX="0" frameY="-3" frameWidth="2" frameHeight="327"/>
+    <SubTexture name="daily_info_panel_left" x="84" y="1709" width="43" height="321" frameX="-4" frameY="-3" frameWidth="47" frameHeight="327"/>
+    <SubTexture name="daily_popup_center" x="129" y="2" width="2" height="1020" frameX="0" frameY="-6" frameWidth="2" frameHeight="1028"/>
+    <SubTexture name="daily_popup_left" x="2" y="2" width="123" height="1024" frameX="-30" frameY="-3" frameWidth="153" frameHeight="1028"/>
+    <SubTexture name="daily_socket_center" x="162" y="1100" width="2" height="398" frameX="0" frameY="-2" frameWidth="2" frameHeight="402"/>
+    <SubTexture name="daily_socket_left" x="142" y="698" width="26" height="398" frameX="-2" frameY="-2" frameWidth="28" frameHeight="402"/>
+    <SubTexture name="daily_socket_selected_center" x="142" y="1273" width="2" height="398" frameX="0" frameY="-2" frameWidth="2" frameHeight="402"/>
+    <SubTexture name="daily_socket_selected_left" x="142" y="296" width="26" height="398" frameX="-2" frameY="-2" frameWidth="28" frameHeight="402"/>
+    <SubTexture name="dungeon_ladder_bg_center" x="172" y="296" width="2" height="1251"/>
+    <SubTexture name="dungeon_ladder_bg_left" x="179" y="239" width="84" height="1251"/>
+    <SubTexture name="dungeon_layer_1_center" x="446" y="753" width="2" height="169"/>
+    <SubTexture name="dungeon_layer_1_left" x="142" y="1100" width="4" height="169"/>
+    <SubTexture name="dungeon_layer_2_center" x="440" y="753" width="2" height="169"/>
+    <SubTexture name="dungeon_layer_2_left" x="267" y="931" width="4" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_1_center" x="495" y="296" width="2" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_1_left" x="267" y="758" width="4" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_2_center" x="489" y="296" width="2" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_2_left" x="267" y="585" width="4" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_3_center" x="483" y="296" width="2" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_3_left" x="267" y="412" width="4" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_me_center" x="477" y="296" width="2" height="169"/>
+    <SubTexture name="dungeon_layer_ranking_me_left" x="267" y="239" width="4" height="169"/>
+    <SubTexture name="guild_layer_center" x="452" y="753" width="2" height="159" frameX="0" frameY="-2" frameWidth="2" frameHeight="163"/>
+    <SubTexture name="guild_layer_left" x="440" y="590" width="57" height="159" frameX="-18" frameY="-2" frameWidth="75" frameHeight="163"/>
+    <SubTexture name="log_banner_center" x="162" y="1502" width="2" height="173"/>
+    <SubTexture name="log_banner_left" x="2" y="1830" width="78" height="173" frameX="-16" frameY="0" frameWidth="94" frameHeight="173"/>
+    <SubTexture name="popup_bg_01_center" x="156" y="1100" width="2" height="482" frameX="0" frameY="-1" frameWidth="2" frameHeight="486"/>
+    <SubTexture name="popup_bg_01_left" x="371" y="2" width="84" height="482" frameX="0" frameY="-2" frameWidth="84" frameHeight="486"/>
+    <SubTexture name="popup_extended_center" x="67" y="1030" width="2" height="794" frameX="0" frameY="-6" frameWidth="2" frameHeight="806"/>
+    <SubTexture name="popup_extended_left" x="2" y="1030" width="61" height="796" frameX="0" frameY="-5" frameWidth="61" frameHeight="806"/>
+    <SubTexture name="popup_large_center" x="507" y="2" width="2" height="1051" frameX="0" frameY="-7" frameWidth="2" frameHeight="1065"/>
+    <SubTexture name="popup_large_left" x="277" y="2" width="90" height="1057" frameX="-4" frameY="-2" frameWidth="94" frameHeight="1065"/>
+    <SubTexture name="popup_message_center" x="501" y="2" width="2" height="1063" frameX="0" frameY="-1" frameWidth="2" frameHeight="1067"/>
+    <SubTexture name="popup_message_left" x="371" y="488" width="65" height="1063" frameX="0" frameY="-2" frameWidth="65" frameHeight="1067"/>
+    <SubTexture name="settings_bg_center" x="135" y="296" width="2" height="675"/>
+    <SubTexture name="settings_bg_left" x="73" y="1030" width="65" height="675" frameX="-2" frameY="0" frameWidth="67" frameHeight="675"/>
+    <SubTexture name="shop_slot_center" x="150" y="1100" width="2" height="519"/>
+    <SubTexture name="shop_slot_large_center" x="150" y="1100" width="2" height="519"/>
+    <SubTexture name="shop_slot_large_left" x="179" y="1494" width="43" height="519"/>
+    <SubTexture name="shop_slot_left" x="179" y="1494" width="43" height="519"/>
+    <SubTexture name="shop_slot_xlarge_center" x="150" y="1100" width="2" height="519"/>
+    <SubTexture name="shop_slot_xlarge_left" x="179" y="1494" width="43" height="519"/>
+</TextureAtlas>

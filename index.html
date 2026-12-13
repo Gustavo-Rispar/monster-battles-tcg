@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Monster Battles: TCG" />
+  <title>Monster Battles: TCG — Native Web Edition</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./midia/ui/icon_192.png" />
+  <link rel="apple-touch-icon" href="./midia/ui/icon_192.png" />
+  <link rel="stylesheet" href="./css/native_app.css" />
+</head>
+<body>
+
+  <!-- 1. TELA DE BOOT SPLASH -->
+  <div id="boot-splash">
+    <div class="boot-bar-wrap">
+      <div id="boot-bar-fill" class="boot-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- 2. TELA DE TÍTULO OFICIAL -->
+  <div id="title-screen">
+    <div class="title-top-Quick">
+      <div class="seg-group">
+        <button class="seg-btn" onclick="UI.setLanguage('pt')">🇧🇷 PT</button>
+        <button class="seg-btn" onclick="UI.setLanguage('en')">🇺🇸 EN</button>
+        <button class="seg-btn" onclick="UI.setLanguage('es')">🇪🇸 ES</button>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" title="Instalar Aplicativo (PWA)" onclick="UI.triggerPwaInstall()">📲</button>
+        <button class="icon-btn" title="Tela Cheia" onclick="UI.toggleFullscreen()">⛶</button>
+        <button class="icon-btn" title="Configurações" onclick="UI.openSettingsModal()">⚙️</button>
+      </div>
+    </div>
+
+    <div class="title-logo-box">
+      <img src="./midia/ui/logo_XL.png" alt="Monster Battles: TCG" />
+    </div>
+
+    <div class="title-play-area">
+      <button id="title-play-btn" class="native-play-btn" onclick="UI.enterContinentFromTitle()">JOGAR</button>
+      <div id="title-sub-txt" style="font-size:12.5px; font-weight:800; color:#e0f7fa; text-shadow:0 2px 6px #000;">
+        Toque para entrar no Continente
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. APP SHELL PRINCIPAL (HUB DE 6 ABAS) -->
+  <div id="app-shell">
+    <div id="hub-scenic-bg"></div>
+
+    <!-- Barra Superior -->
+    <header class="top-bar">
+      <div class="player-badge" onclick="UI.openSettingsModal()" title="Perfil e Configurações">
+        <div id="ui-lvl" class="lvl-circle">1</div>
+        <div class="xp-wrap">
+          <div id="ui-xp-txt" class="xp-label">NV 1 • ★0</div>
+          <div class="xp-bar-bg">
+            <div id="ui-xp-bar" class="xp-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="currency-group">
+        <div class="curr-pill" title="Ouro">🪙 <span id="ui-gold">0</span></div>
+        <div class="curr-pill" title="Gemas">💎 <span id="ui-gems">0</span></div>
+        <div class="curr-pill" title="Fichas de Raid">🔮 <span id="ui-tokens">0</span></div>
+      </div>
+
+      <div class="top-actions">
+        <a href="./catalogo_hidden_abilities.html" target="_blank" class="icon-btn" style="text-decoration:none; border-color:rgba(0,229,255,0.55); color:#84ffff;" title="Catálogo das 111 Hidden Abilities (Champion Edition)">💠</a>
+        <button class="icon-btn" title="Regras e Vantagens Elementais" onclick="UI.openRulesModal()">📖</button>
+        <button class="icon-btn" title="Tela Cheia" onclick="UI.toggleFullscreen()">⛶</button>
+        <button class="icon-btn" title="Configurações" onclick="UI.openSettingsModal()">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Conteúdo das 6 Abas -->
+    <main class="main-view">
+
+      <!-- ABA 1: CAMPANHA (2 MUNDOS, 25 MAPAS, 375 FASES) -->
+      <section id="tab-campaign" class="tab-pane active">
+        <div id="campaign-root" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- ABA 2: ARENA (PVP, DUNGEONS & RAIDS) -->
+      <section id="tab-arena" class="tab-pane">
+        <div id="arena-root" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- ABA 3: BLUEPRINT DECK BUILDER (6 DECKS, HIDDEN ABILITIES & GLIFOS) -->
+      <section id="tab-decks" class="tab-pane">
+        <div class="deck-builder-layout">
+
+          <!-- Painel Esquerdo: Catálogo Blueprint -->
+          <div class="deck-blueprint-panel">
+            <div class="blueprint-top-bar">
+              <div id="deck-type-filters" class="blueprint-cat-tabs">
+                <button class="bp-tab active" data-ftype="monster" onclick="UI.setDeckFilter('type', 'monster')">
+                  MONSTERS <span class="bp-cnt">314</span>
+                </button>
+                <button class="bp-tab bp-tab-hidden" data-ftype="hidden" onclick="UI.setDeckFilter('type', 'hidden')">
+                  💠 HIDDEN <span class="bp-cnt">111</span>
+                </button>
+                <button class="bp-tab" data-ftype="stones" onclick="UI.setDeckFilter('type', 'stones')">
+                  STONES <span class="bp-cnt">121</span>
+                </button>
+                <button id="deck-view-mode-btn" class="bp-view-mode-btn" onclick="UI.toggleDeckViewMode()" title="Alternar entre Chaveador no card e Visão Separada">
+                  🔀 Chaveador
+                </button>
+                <a href="./catalogo_hidden_abilities.html" target="_blank" class="bp-view-mode-btn" style="text-decoration:none;" title="Abrir Catálogo Completo das 111 Hidden Abilities">
+                  📖 Catálogo
+                </a>
+              </div>
+              <div class="deck-value-lbl">DECK VALUE: <span id="deck-value-num">0</span></div>
+            </div>
+
+            <input
+              type="text"
+              class="bp-search-input"
+              placeholder="🔍 Buscar Monstro, Habilidade, Hidden ou Pedra..."
+              oninput="UI.onSearchInput(this.value)"
+            />
+
+            <div id="deck-cards-grid" class="cards-grid blueprint-grid"></div>
+            <div id="deck-el-filters" class="bp-glyph-bar"></div>
+          </div>
+
+          <!-- Painel Direito: Pilha do Deck Ativo (20/20) -->
+          <aside class="deck-sidebar-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; font-weight:900; color:#eceff1;">🃏 DECK ATIVO</span>
+              <span id="deck-count-ratio" style="font-size:13px; font-weight:900; color:#ffd54f;">20/20</span>
+            </div>
+
+            <div id="deck-slots-bar" class="seg-group" style="justify-content:space-between;"></div>
+            <div id="deck-active-stack" class="deck-stack-list"></div>
+
+            <div class="deck-stack-footer" style="gap:6px;">
+              <button class="btn-primary" style="flex:1; padding:7px 8px;" onclick="UI.autoBuildActiveDeck()">⚡ Auto 20</button>
+              <button class="btn-danger" style="padding:7px 10px;" onclick="UI.clearActiveDeck()">🗑️ Limpar</button>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- ABA 4: LABORATÓRIO DE FUSÃO (6 RARIDADES & RECICLAGEM) -->
+      <section id="tab-fusion" class="tab-pane">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <h2 style="font-size:15px; font-weight:900; color:#ffd54f;">🧬 Laboratório de Fusão &amp; Raridades</h2>
+          <span style="font-size:11px; color:var(--text-dim);">Toque em qualquer carta para fundir raridades (Common ➔ Mega Legendary) ou reciclar cópias</span>
+        </div>
+        <div id="fusion-cards-grid" class="cards-grid"></div>
+      </section>
+
+      <!-- ABA 5: LOJA DE PACOTES & OFERTAS DIRETAS -->
+      <section id="tab-shop" class="tab-pane">
+        <div id="shop-root" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- ABA 6: MISSÕES, BÔNUS DIÁRIO (33 DIAS) & INSÍGNIAS -->
+      <section id="tab-quests" class="tab-pane">
+        <div id="quests-root" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+    </main>
+
+    <!-- Barra de Navegação Inferior (6 Abas) -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="campaign" onclick="UI.switchTab('campaign')">
+        <span class="nav-ico">🗺️</span>
+        <span id="nav-lbl-campaign" class="nav-txt">Campanha</span>
+      </button>
+      <button class="nav-btn" data-tab="arena" onclick="UI.switchTab('arena')">
+        <span class="nav-ico">⚔️</span>
+        <span id="nav-lbl-arena" class="nav-txt">Arena</span>
+      </button>
+      <button class="nav-btn" data-tab="decks" onclick="UI.switchTab('decks')">
+        <span class="nav-ico">🃏</span>
+        <span id="nav-lbl-decks" class="nav-txt">Decks</span>
+      </button>
+      <button class="nav-btn" data-tab="fusion" onclick="UI.switchTab('fusion')">
+        <span id="fusion-ready-badge" class="nav-badge">0</span>
+        <span class="nav-ico">🧬</span>
+        <span id="nav-lbl-fusion" class="nav-txt">Fusão</span>
+      </button>
+      <button class="nav-btn" data-tab="shop" onclick="UI.switchTab('shop')">
+        <span class="nav-ico">🏪</span>
+        <span id="nav-lbl-shop" class="nav-txt">Loja</span>
+      </button>
+      <button class="nav-btn" data-tab="quests" onclick="UI.switchTab('quests')">
+        <span id="quests-ready-badge" class="nav-badge">0</span>
+        <span class="nav-ico">📜</span>
+        <span id="nav-lbl-quests" class="nav-txt">Missões</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 4. TELA DE BATALHA (16:9 WIDESCREEN APK + 9:16 RETRATO ADAPTATIVO) -->
+  <div id="battle-screen">
+    <div id="battle-bg-layer"></div>
+    <div id="battle-vfx-layer"></div>
+
+    <!-- Overlays Oficiais de Batalha -->
+    <div id="battle-vs-intro" class="battle-vs-intro"></div>
+    <div id="battle-turn-banner" class="battle-turn-banner"></div>
+    <div id="b-enemy-action-banner" class="enemy-action-top-banner"></div>
+    <div id="b-live-stars" class="battle-live-stars"></div>
+
+    <!-- Botão Verde de Recall (0 AP, 1x por turno) na Borda Direita -->
+    <button
+      id="b-recall-btn"
+      class="battle-recall-btn"
+      title="Retornar 1 Monstro seu ao Deck mantendo a evolução (0 AP, 1x por turno)"
+      onclick="Battle.onRecallButtonTap()"
+    >🔄</button>
+
+    <!-- Coluna Esquerda 16:9 Autêntica (Boosters, Oponente, LUTAR!, Player) -->
+    <aside class="battle-left-rail">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div id="b-top-left-boosters" class="top-left-boosters">
+          <button
+            class="booster-circle-btn"
+            title="Embaralhar Mão (1º Grátis, depois 100 Ouro)"
+            onclick="Battle.useCampaignBooster('reshuffle')"
+          >🃏<span class="booster-plus">+</span></button>
+          <button
+            class="booster-circle-btn"
+            title="Restaurar +1 AP (1º Grátis, depois 100 Ouro)"
+            onclick="Battle.useCampaignBooster('ap')"
+          >⚡<span class="booster-plus">+</span></button>
+        </div>
+
+        <div id="land-enemy-card" class="land-trainer-card">
+          <div id="b-enemy-speech" class="trainer-speech-bubble"></div>
+          <span id="b-land-enemy-poison" class="trainer-poison-badge" style="display:none;"></span>
+          <div id="b-land-enemy-bust" class="land-bust-box"></div>
+          <div id="b-land-enemy-name" class="land-name-plate">ENEMY</div>
+          <div class="land-stat-capsule">
+            <div class="capsule-hp-bg">
+              <div id="b-land-enemy-hp-fill" class="capsule-hp-fill enemy-hp" style="width:100%;"></div>
+            </div>
+            <span id="b-land-enemy-hp" class="capsule-hp-num">80</span>
+            <span id="b-land-enemy-ap" class="capsule-ap-box">2/2</span>
+            <span class="capsule-compass">🧭</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="land-mid-actions">
+        <div id="b-turn-counter-wrap" class="turn-counter-badge" style="display:none;">
+          <span id="b-turn-counter-val">TURNS 10</span>
+        </div>
+        <button id="b-land-fight-btn" class="land-fight-btn" onclick="Battle.onFightPressed()">LUTAR!</button>
+        <button id="b-land-defeat-btn" class="land-defeat-btn" onclick="Battle.confirmRetreat()">DEFEAT</button>
+      </div>
+
+      <div id="land-player-card" class="land-trainer-card">
+        <div id="b-player-speech" class="trainer-speech-bubble"></div>
+        <span id="b-land-player-poison" class="trainer-poison-badge" style="display:none;"></span>
+        <div id="b-land-player-bust" class="land-bust-box"></div>
+        <div id="b-land-player-name" class="land-name-plate">PLAYER</div>
+        <div class="land-stat-capsule">
+          <div class="capsule-hp-bg">
+            <div id="b-land-player-hp-fill" class="capsule-hp-fill player-hp" style="width:100%;"></div>
+          </div>
+          <span id="b-land-player-hp" class="capsule-hp-num">80</span>
+          <span id="b-land-player-ap" class="capsule-ap-box">2/2</span>
+          <span class="capsule-compass">🧭</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Estágio Central da Arena -->
+    <div class="battle-main-stage">
+
+      <!-- HUD Superior (Modo Retrato / Celular Vertical) -->
+      <div class="battle-top-wrap">
+        <div id="port-enemy-hud" class="battle-hud-top">
+          <div class="trainer-box">
+            <div id="b-enemy-avatar" class="trainer-avatar">🔥</div>
+            <div class="hp-bar-container">
+              <div class="trainer-name-row">
+                <span id="b-enemy-name">Oponente</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;">
+                  <span id="b-enemy-poison-tag" class="trainer-poison-pill" style="display:none;"></span>
+                  <span id="b-enemy-hp-txt">80/80 HP</span>
+                </span>
+              </div>
+              <div class="hp-track">
+                <div id="b-enemy-hp-bar" class="hp-fill-enemy" style="width:100%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-stats-mini">
+            <div class="mini-stat-box">🖐️ <span id="b-enemy-hand">5</span></div>
+            <div class="mini-stat-box">🃏 <span id="b-enemy-deck">15</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Lanes × 2 Pedestais Esculpidos -->
+      <div class="board-arena">
+        <div class="stone-board-frame">
+          <div id="b-lanes-grid" class="lanes-grid"></div>
+        </div>
+      </div>
+
+      <!-- Controles do Jogador (Modo Retrato / Celular Vertical) -->
+      <div id="port-player-hud" class="battle-mid-controls">
+        <div class="trainer-box">
+          <div class="hp-bar-container">
+            <div class="trainer-name-row">
+              <span id="b-player-title">PLAYER</span>
+              <span style="display:inline-flex; align-items:center; gap:4px;">
+                <span id="b-player-poison-tag" class="trainer-poison-pill" style="display:none;"></span>
+                <span id="b-player-hp-txt">80/80 HP</span>
+              </span>
+            </div>
+            <div class="hp-track">
+              <div id="b-player-hp-bar" class="hp-fill-player" style="width:100%;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="b-ap-box" class="ap-orbs"><span>2/2 AP</span></div>
+        <div class="mini-stat-box" style="font-size:10px; font-weight:900;">🃏 <span id="b-player-deck">15</span></div>
+        <button class="icon-btn" style="width:30px; height:30px; font-size:13px;" title="Retornar 1 Monstro ao Deck (0 AP)" onclick="Battle.onRecallButtonTap()">🔄</button>
+        <button id="b-fight-btn" class="fight-btn" onclick="Battle.onFightPressed()">LUTAR!</button>
+        <button class="icon-btn" style="width:30px; height:30px; font-size:13px;" title="Render-se" onclick="Battle.confirmRetreat()">🏳️</button>
+      </div>
+
+      <!-- Bandeja Metálica de 5 Slots + Faixa de Alvo + Barra de 20 Segmentos -->
+      <div class="hand-zone">
+        <div id="b-target-banner" class="target-prompt-banner" style="display:none;"></div>
+        <div id="b-hand-row" class="hand-cards-row"></div>
+        <div id="b-deck-segments" class="deck-segments-bar"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. MODAL UNIVERSAL (INSPETOR SCI-FI DE 3 COLUNAS, FUSÃO, CONFIGS & RESULTADO) -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if (event.target === this) UI.closeModal();">
+    <div id="modal-content" class="modal-card"></div>
+  </div>
+
+  <!-- 6. TOAST DE NOTIFICAÇÕES -->
+  <div id="toast-msg"></div>
+
+  <!-- 7. SCRIPTS DO JOGO (ORDEM OFICIAL DE DEPENDÊNCIA) -->
+  <script src="./data/apk_game_data.js"></script>
+  <script src="./data/i18n.js"></script>
+  <script src="./js/audio_engine.js"></script>
+  <script src="./js/state_manager.js"></script>
+  <script src="./js/vfx_engine.js"></script>
+  <script src="./js/battle_engine.js"></script>
+  <script src="./js/ui_app.js"></script>
+</body>
+</html>

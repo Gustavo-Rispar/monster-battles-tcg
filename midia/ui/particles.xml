@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with TexturePacker http://www.codeandweb.com/texturepacker-->
+<!-- $TexturePacker:SmartUpdate:640d35124bf4e92a4a42b9d81a8c65d1:0ed8ae949957467ce1bda021b102dae1:5857d3eb5d29c9b0888f071ac863383f$ -->
+<TextureAtlas imagePath="particles.png">
+    <SubTexture name="particle_charm" x="2" y="198" width="56" height="48" frameX="-3" frameY="-8" frameWidth="64" frameHeight="64"/>
+    <SubTexture name="particle_dive" x="143" y="176" width="46" height="46" frameX="-9" frameY="-8" frameWidth="64" frameHeight="64"/>
+    <SubTexture name="particle_heal" x="212" y="36" width="32" height="32"/>
+    <SubTexture name="particle_leaf" x="79" y="176" width="62" height="64" frameX="0" frameY="0" frameWidth="64" frameHeight="64"/>
+    <SubTexture name="particle_negative" x="212" y="2" width="32" height="32"/>
+    <SubTexture name="particle_poison" x="191" y="177" width="60" height="64" frameX="-1" frameY="0" frameWidth="64" frameHeight="64"/>
+    <SubTexture name="particle_skin_01" x="79" y="121" width="117" height="53" frameX="-2" frameY="-35" frameWidth="121" frameHeight="121"/>
+    <SubTexture name="particle_skin_02" x="2" y="119" width="75" height="77" frameX="-28" frameY="-31" frameWidth="121" frameHeight="121"/>
+    <SubTexture name="particle_skin_03" x="2" y="2" width="113" height="115" frameX="-4" frameY="0" frameWidth="121" frameHeight="121"/>
+    <SubTexture name="particle_skin_04" x="117" y="2" width="93" height="117" frameX="-13" frameY="-2" frameWidth="121" frameHeight="121"/>
+    <SubTexture name="particle_sleep" x="212" y="70" width="28" height="30" frameX="-2" frameY="-1" frameWidth="32" frameHeight="32"/>
+    <SubTexture name="particle_star" x="198" y="121" width="56" height="54" frameX="-4" frameY="-5" frameWidth="64" frameHeight="64"/>
+    <SubTexture name="particle_texture" x="143" y="224" width="30" height="30" frameX="0" frameY="0" frameWidth="32" frameHeight="32"/>
+</TextureAtlas>

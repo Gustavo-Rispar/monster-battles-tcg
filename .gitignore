@@ -1,0 +1,35 @@
+# Heavy binaries and videos not part of the web app
+*.mp4
+*.apk
+*.zip
+
+# Local-only files
+/apk_data.js
+/iniciar_app.bat
+/server.js
+/PROMPT_PARA_IA.md
+/manifest.json
+
+# Unused / duplicate extracted folders
+/midia/por_nome/
+/midia/apk_original/
+/midia/audio/
+
+# Unused loose assets in midia/ root (the app uses midia/m_*.png and the 5 stone_*.png below)
+/midia/monster_*
+/midia/action_*
+/midia/s_*
+/midia/portal_*
+/midia/soul_*
+/midia/GALERIA_*
+/midia/stone_*.png
+!/midia/stone_3.png
+!/midia/stone_5.png
+!/midia/stone_6.png
+!/midia/stone_9.png
+!/midia/stone_10.png
+
+# Tooling & OS
+.vercel
+.DS_Store
+Thumbs.db

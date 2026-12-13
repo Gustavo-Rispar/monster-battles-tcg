@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with TexturePacker http://www.codeandweb.com/texturepacker-->
+<!-- $TexturePacker:SmartUpdate:63891f9cfbb97787019e267f9829d662:4e3259b3efd17103aaea81d48298cee5:b2d287791adc9fdec6f9565c75dae503$ -->
+<TextureAtlas imagePath="menuScreen.png">
+    <SubTexture name="event_popup" x="918" y="2" width="1" height="1" frameX="0" frameY="0" frameWidth="570" frameHeight="383"/>
+    <SubTexture name="facebook_panel_gift" x="2" y="724" width="557" height="538" frameX="-2" frameY="-2" frameWidth="563" frameHeight="544"/>
+    <SubTexture name="logo_XL" x="918" y="2" width="1" height="1" frameX="0" frameY="0" frameWidth="1205" frameHeight="388"/>
+    <SubTexture name="logo_XL_ja" x="2" y="2" width="914" height="359" frameX="-141" frameY="0" frameWidth="1206" frameHeight="359"/>
+    <SubTexture name="logo_XL_zh" x="2" y="363" width="846" height="359" frameX="-179" frameY="0" frameWidth="1206" frameHeight="359"/>
+    <SubTexture name="menu_plate_button" x="918" y="2" width="1" height="1" frameX="0" frameY="0" frameWidth="559" frameHeight="81"/>
+    <SubTexture name="menu_play_button" x="2" y="1264" width="484" height="196" frameX="-3" frameY="-5" frameWidth="488" frameHeight="206"/>
+    <SubTexture name="yellow_light_menu_button" x="918" y="2" width="1" height="1" frameX="0" frameY="0" frameWidth="143" frameHeight="56"/>
+</TextureAtlas>

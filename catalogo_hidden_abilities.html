@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Oficial — 111 Monstros com Hidden Ability (Monster Battles: TCG)</title>
+  <style>
+    :root {
+      --bg-dark: #070d1c;
+      --bg-card: #101b35;
+      --bg-panel: #0b1428;
+      --cyan: #00e5ff;
+      --gold: #ffd54f;
+      --text: #eef4ff;
+      --muted: #9eb0d4;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #162952 0%, var(--bg-dark) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* HEADER */
+    .hero-header {
+      background: linear-gradient(135deg, rgba(16, 30, 62, 0.95) 0%, rgba(8, 16, 36, 0.98) 100%);
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-gem {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.75));
+    }
+
+    .hero-title-group h1 {
+      font-size: clamp(18px, 2.4vw, 25px);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .hero-title-group p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back-game {
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 13px;
+      background: linear-gradient(135deg, #ffd54f, #ff8f00);
+      color: #1a0f00;
+      border: 1px solid #ffe082;
+      box-shadow: 0 4px 12px rgba(255, 160, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-back-game:hover {
+      transform: translateY(-2px);
+    }
+
+    /* CONTROLS BAR */
+    .controls-panel {
+      background: rgba(11, 20, 40, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .controls-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(0, 229, 255, 0.4);
+      background: #060b18;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+    }
+
+    .toggles-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-select, .lang-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #0d1832;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--cyan);
+      color: #041421;
+      border-color: #84ffff;
+    }
+
+    .element-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .el-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #dbe6ff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .el-chip img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .el-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .el-chip.active {
+      background: linear-gradient(135deg, #00e5ff, #0091ea);
+      color: #03121e;
+      border-color: #84ffff;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    .results-counter {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* CARDS GRID */
+    .monsters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .monsters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .monster-compare-card {
+      background: linear-gradient(180deg, #132142 0%, #0b1328 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .monster-compare-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+    }
+
+    /* CARD HEADER */
+    .mc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
+    }
+
+    .mc-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .mc-title img.el-glyph {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .mc-id-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: monospace;
+      background: rgba(0, 0, 0, 0.38);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .voice-mini-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 213, 79, 0.5);
+      background: rgba(255, 213, 79, 0.14);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .voice-mini-btn:hover {
+      background: rgba(255, 213, 79, 0.28);
+    }
+
+    /* EVOLUTION IMAGES STRIP */
+    .mc-stages-strip {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: stretch;
+      background: rgba(5, 10, 22, 0.65);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stage-figure {
+      flex: 1;
+      max-width: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.15s ease;
+    }
+
+    .stage-figure.active {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .stage-art-frame {
+      position: relative;
+      width: 100%;
+      height: 88px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-art-frame img {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+    }
+
+    .stage-caption {
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .stage-stars {
+      font-size: 9.5px;
+      color: var(--gold);
+    }
+
+    /* DUAL ABILITIES SIDE-BY-SIDE / STACK */
+    .abilities-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 460px) {
+      .abilities-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ability-box {
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+    }
+
+    .ability-box.normal-box {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1.5px solid rgba(207, 216, 220, 0.3);
+    }
+
+    .ability-box.hidden-box {
+      background: linear-gradient(160deg, rgba(0, 229, 255, 0.13) 0%, rgba(0, 96, 100, 0.22) 100%);
+      border: 1.5px solid rgba(0, 229, 255, 0.65);
+      box-shadow: inset 0 0 16px rgba(0, 229, 255, 0.1);
+    }
+
+    .ab-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ab-lineage-tag {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .normal-box .ab-lineage-tag {
+      background: rgba(236, 239, 241, 0.16);
+      color: #eceff1;
+    }
+
+    .hidden-box .ab-lineage-tag {
+      background: linear-gradient(135deg, #00e5ff, #00b0ff);
+      color: #02131f;
+    }
+
+    .rar-badge {
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .stat-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat-atk { color: #ffab91; }
+    .stat-def { color: #80cbc4; }
+
+    .ab-name-line {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+
+    .hidden-box .ab-name-line {
+      color: #84ffff;
+    }
+
+    .ab-desc-text {
+      font-size: 11.8px;
+      line-height: 1.42;
+      color: #dbe6ff;
+    }
+
+    .hex-gem-inline {
+      width: 15px;
+      height: 15px;
+      vertical-align: middle;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CABEÇALHO -->
+    <header class="hero-header">
+      <div class="hero-title-group">
+        <svg class="hero-gem" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="16" fill="#182438" stroke="#cfd8dc" stroke-width="2.5"/>
+          <circle cx="18" cy="18" r="13" fill="#0a1626" stroke="#ffd54f" stroke-width="1.2"/>
+          <polygon points="18,5 29,11.5 29,24.5 18,31 7,24.5 7,11.5" fill="#00b0ff" stroke="#e0f7fa" stroke-width="1.5"/>
+          <polygon points="18,5 29,11.5 18,18 7,11.5" fill="#84ffff" opacity="0.85"/>
+          <polygon points="18,18 29,11.5 29,24.5 18,31" fill="#00838f" opacity="0.85"/>
+          <polygon points="18,10 24,14 24,22 18,26 12,22 12,14" fill="#e0f7fa" opacity="0.55"/>
+        </svg>
+        <div>
+          <h1>Catálogo Oficial — 111 Monstros com Hidden Ability</h1>
+          <p>Imagens reais extraídas do APK (todos os estágios evolutivos) + Comparativo 1:1 entre <b>⚪ Habilidade Comum</b> e <b>💠 Hidden (Champion Edition)</b></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="./index.html" class="btn-back-game">⚔️ Abrir Jogo (Monster Battles)</a>
+      </div>
+    </header>
+
+    <!-- PAINEL DE FILTROS E CONTROLES -->
+    <section class="controls-panel">
+      <div class="controls-top-row">
+        <input
+          type="text"
+          id="search-box"
+          class="search-input"
+          placeholder="🔍 Buscar por monstro ou habilidade (ex: Wary, Wind Soul, Owly, Suri, Bushi, Quick, Multicast)..."
+          oninput="CatalogApp.onSearch(this.value)"
+        />
+        <div class="toggles-group">
+          <label style="font-size:12px; font-weight:800; color:#b0bec5;">Raridade:</label>
+          <select id="rarity-mode" class="ctrl-select" onchange="CatalogApp.onRarityChange(this.value)">
+            <option value="base" selected>Raridade Inicial Oficial (APK)</option>
+            <option value="0">Common / Starter</option>
+            <option value="1">Uncommon</option>
+            <option value="2">Rare</option>
+            <option value="3">Epic</option>
+            <option value="4">Legendary</option>
+            <option value="5">Mega Legendary (Máx.)</option>
+          </select>
+          <button id="lang-pt" class="lang-btn active" onclick="CatalogApp.setLang('pt')">🇧🇷 PT</button>
+          <button id="lang-en" class="lang-btn" onclick="CatalogApp.setLang('en')">🇺🇸 EN</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div class="element-chips" id="el-chips"></div>
+        <div class="results-counter" id="results-count">Exibindo 111 de 111 famílias</div>
+      </div>
+    </section>
+
+    <!-- GRADE DOS 111 MONSTROS -->
+    <main class="monsters-grid" id="catalog-grid"></main>
+  </div>
+
+  <!-- DADOS REAIS DO APK -->
+  <script src="./data/apk_game_data.js"></script>
+  <script>
+    const ELEMENTS_META = {
+      fire:     { id: 'fire',     name: 'Fogo',      icon: '🔥', glyph: 'midia/ui/Fire_Glyph.png',     c1: '#ff8f00', c2: '#bf360c' },
+      water:    { id: 'water',    name: 'Água',      icon: '💧', glyph: 'midia/ui/Water_Glyph.png',    c1: '#29b6f6', c2: '#01579b' },
+      plant:    { id: 'plant',    name: 'Planta',    icon: '🌿', glyph: 'midia/ui/Plant_Glyph.png',    c1: '#66bb6a', c2: '#1b5e20' },
+      electric: { id: 'electric', name: 'Elétrico',  icon: '⚡', glyph: 'midia/ui/Electric_Glyph.png', c1: '#ffee58', c2: '#f57f17' },
+      wind:     { id: 'wind',     name: 'Vento',     icon: '🌪️', glyph: 'midia/ui/Wind_Glyph.png',     c1: '#80deea', c2: '#006064' },
+      earth:    { id: 'earth',    name: 'Terra',     icon: '🪨', glyph: 'midia/ui/Earth_Glyph.png',    c1: '#d4a373', c2: '#5d4037' },
+      mystic:   { id: 'mystic',   name: 'Místico',   icon: '🔮', glyph: 'midia/ui/Mystic_Glyph.png',   c1: '#ce93d8', c2: '#4a148c' },
+      dragon:   { id: 'dragon',   name: 'Dragão',    icon: '🐉', glyph: 'midia/ui/Dragon_Glyph.png',   c1: '#ff7043', c2: '#880e4f' },
+      mech:     { id: 'mech',     name: 'Mecânico',  icon: '⚙️', glyph: 'midia/ui/Mech_Glyph.png',     c1: '#b0bec5', c2: '#263238' }
+    };
+
+    const RARITIES_META = [
+      { id: 0, name: 'Starter',        color: '#b0bec5' },
+      { id: 1, name: 'Uncommon',       color: '#00e676' },
+      { id: 2, name: 'Rare',           color: '#29b6f6' },
+      { id: 3, name: 'Epic',           color: '#ea80fc' },
+      { id: 4, name: 'Legendary',      color: '#ffca28' },
+      { id: 5, name: 'Mega Legendary', color: '#ff4081' }
+    ];
+
+    const CatalogApp = {
+      lang: 'pt',
+      filterEl: 'all',
+      rarityMode: 'base',
+      query: '',
+      stageSel: {}, // { [cardId]: stageIdx }
+      hiddenMonsters: [],
+      audioObj: null,
+
+      init() {
+        const allCards = (window.APK_DB && window.APK_DB.cards) || [];
+        this.hiddenMonsters = allCards.filter(c => c.type === 'monster' && c.hasHidden && c.hiddenVariant);
+        this.renderElementChips();
+        this.renderGrid();
+      },
+
+      playVoice(src) {
+        if (!src) return;
+        try {
+          if (this.audioObj) this.audioObj.pause();
+          this.audioObj = new Audio(src);
+          this.audioObj.volume = 0.85;
+          this.audioObj.play().catch(() => {});
+        } catch (e) {}
+      },
+
+      setLang(l) {
+        this.lang = l;
+        document.getElementById('lang-pt').classList.toggle('active', l === 'pt');
+        document.getElementById('lang-en').classList.toggle('active', l === 'en');
+        this.renderGrid();
+      },
+
+      onRarityChange(val) {
+        this.rarityMode = val;
+        this.renderGrid();
+      },
+
+      onSearch(val) {
+        this.query = (val || '').trim().toLowerCase();
+        this.renderGrid();
+      },
+
+      setElement(el) {
+        this.filterEl = el;
+        this.renderElementChips();
+        this.renderGrid();
+      },
+
+      selectStage(cardId, stIdx) {
+        this.stageSel[cardId] = stIdx;
+        this.renderGrid();
+      },
+
+      getStageStats(card, stIdx, isHidden) {
+        const src = isHidden ? card.hiddenVariant : card;
+        const stages = src.stages || card.stages;
+        const safeIdx = Math.min(Math.max(0, stIdx), stages.length - 1);
+        const rarId = this.rarityMode === 'base' ? (src.baseRarity || 0) : Number(this.rarityMode);
+        const rarStage = src.rarityVariants && src.rarityVariants[rarId] && src.rarityVariants[rarId][safeIdx];
+        const baseSt = stages[safeIdx];
+        const abs = rarStage
+          ? (rarStage.abilities || (rarStage.ability ? [rarStage.ability] : []))
+          : (baseSt.abilities || (baseSt.ability ? [baseSt.ability] : []));
+        return {
+          name: baseSt.name,
+          voice: baseSt.voice,
+          rarId,
+          rarInfo: RARITIES_META[rarId] || RARITIES_META[0],
+          atk: rarStage ? rarStage.atk : baseSt.atk,
+          def: rarStage ? rarStage.def : baseSt.def,
+          abilities: abs
+        };
+      },
+
+      formatAbTitle(abs) {
+        if (!abs || !abs.length) {
+          return this.lang === 'en' ? '⚔️ Pure Fighter (±4 Elem.)' : '⚔️ Combatente Puro (±4 Elem.)';
+        }
+        return abs.map(a => {
+          const nm = this.lang === 'en' ? (a.nameEN || a.name) : (a.name || a.nameEN);
+          const b = a.badgeVal ? ` (${a.badgeVal})` : '';
+          return `${a.icon || '✨'} ${nm}${b}`;
+        }).join(' + ');
+      },
+
+      formatAbDesc(abs) {
+        if (!abs || !abs.length) {
+          return this.lang === 'en'
+            ? 'Focused on raw Attack/Health stats and elemental advantage (+4 dealt / -4 taken).'
+            : 'Focado em status brutos de Ataque/Vida e vantagem elemental (+4 causado / -4 sofrido).';
+        }
+        return abs.map(a => this.lang === 'en' ? (a.descEN || a.desc) : (a.desc || a.descEN)).join(' • ');
+      },
+
+      renderElementChips() {
+        const wrap = document.getElementById('el-chips');
+        const counts = {};
+        this.hiddenMonsters.forEach(m => {
+          (m.elements || [m.element]).forEach(e => { counts[e] = (counts[e] || 0) + 1; });
+        });
+
+        let html = `
+          <button class="el-chip ${this.filterEl === 'all' ? 'active' : ''}" onclick="CatalogApp.setElement('all')">
+            🌟 Todos (${this.hiddenMonsters.length})
+          </button>
+        `;
+        Object.values(ELEMENTS_META).forEach(el => {
+          html += `
+            <button class="el-chip ${this.filterEl === el.id ? 'active' : ''}" onclick="CatalogApp.setElement('${el.id}')">
+              <img src="./${el.glyph}" alt="${el.name}" onerror="this.style.display='none'" />
+              <span>${el.name} (${counts[el.id] || 0})</span>
+            </button>
+          `;
+        });
+        wrap.innerHTML = html;
+      },
+
+      renderGrid() {
+        const grid = document.getElementById('catalog-grid');
+        const filtered = this.hiddenMonsters.filter(c => {
+          const els = c.elements || [c.element];
+          if (this.filterEl !== 'all' && !els.includes(this.filterEl)) return false;
+          if (this.query) {
+            const normTxt = c.stages.map(s => `${s.name} ${(s.abilities || []).map(a => `${a.name} ${a.nameEN || ''} ${a.desc} ${a.descEN}`).join(' ')}`).join(' ');
+            const hidTxt = c.hiddenVariant.stages.map(s => `${s.name} ${(s.abilities || []).map(a => `${a.name} ${a.nameEN || ''} ${a.desc} ${a.descEN}`).join(' ')}`).join(' ');
+            const hay = `${normTxt} ${hidTxt} ${c.bg} ${c.id}`.toLowerCase();
+            if (!hay.includes(this.query)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('results-count').textContent =
+          `Exibindo ${filtered.length} de ${this.hiddenMonsters.length} famílias com Hidden Ability`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="empty-msg">Nenhum monstro encontrado para esse filtro/busca.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(c => {
+          const els = c.elements || [c.element];
+          const elMeta = ELEMENTS_META[els[0]] || ELEMENTS_META.fire;
+          const elMeta2 = els[1] ? ELEMENTS_META[els[1]] : null;
+          const maxStages = c.stages.length;
+          const curSt = Math.min(this.stageSel[c.id] || 0, maxStages - 1);
+
+          const norm = this.getStageStats(c, curSt, false);
+          const hid = this.getStageStats(c, curSt, true);
+          const artGrad = elMeta2
+            ? `linear-gradient(135deg, ${elMeta.c1}aa 0%, ${elMeta2.c2}dd 100%)`
+            : `radial-gradient(circle at 50% 45%, ${elMeta.c1}bb 0%, ${elMeta.c2}ee 100%)`;
+
+          let stagesStripHTML = '';
+          for (let s = 0; s < maxStages; s++) {
+            const sName = c.stages[s].name;
+            const isAct = s === curSt;
+            stagesStripHTML += `
+              <div class="stage-figure ${isAct ? 'active' : ''}" onclick="CatalogApp.selectStage('${c.id}', ${s})" title="Clique para ver as habilidades do Estágio ${s + 1} (${sName})">
+                <div class="stage-art-frame" style="background:${artGrad};">
+                  <img src="./midia/${c.id}_s${s + 1}.png" alt="${sName}" loading="lazy" decoding="async" />
+                </div>
+                <div class="stage-caption">${sName}</div>
+                <div class="stage-stars">${'★'.repeat(s + 1)} Est. ${s + 1}/${maxStages}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="monster-compare-card">
+              <div class="mc-header">
+                <div class="mc-title">
+                  <img class="el-glyph" src="./${elMeta.glyph}" alt="${elMeta.name}" onerror="this.style.display='none'" />
+                  ${elMeta2 ? `<img class="el-glyph" src="./${elMeta2.glyph}" alt="${elMeta2.name}" onerror="this.style.display='none'" />` : ''}
+                  <span>${norm.name}</span>
+                  <span class="mc-id-tag">${c.bg}</span>
+                </div>
+                ${norm.voice ? `<button class="voice-mini-btn" onclick="CatalogApp.playVoice('./${norm.voice}')">🔊 Voz</button>` : ''}
+              </div>
+
+              <div class="mc-stages-strip">
+                ${stagesStripHTML}
+              </div>
+
+              <div class="abilities-compare-grid">
+                <!-- HABILIDADE 1: COMUM / CLÁSSICA -->
+                <div class="ability-box normal-box">
+                  <div class="ab-box-top">
+                    <span class="ab-lineage-tag">⚪ COMUM</span>
+                    <span class="rar-badge" style="color:${norm.rarInfo.color};">${norm.rarInfo.name}</span>
+                  </div>
+                  <div class="stats-row">
+                    <span class="stat-chip stat-atk">🗡️ ${norm.atk} ATK</span>
+                    <span class="stat-chip stat-def">❤️ ${norm.def} DEF</span>
+                  </div>
+                  <div class="ab-name-line">${this.formatAbTitle(norm.abilities)}</div>
+                  <div class="ab-desc-text">${this.formatAbDesc(norm.abilities)}</div>
+                </div>
+
+                <!-- HABILIDADE 2: HIDDEN / CHAMPION -->
+                <div class="ability-box hidden-box">
+                  <div class="ab-box-top">
+                    <span class="ab-lineage-tag">💠 HIDDEN (CHAMPION)</span>
+                    <span class="rar-badge" style="color:${hid.rarInfo.color};">${hid.rarInfo.name}</span>
+                  </div>
+                  <div class="stats-row">
+                    <span class="stat-chip stat-atk">🗡️ ${hid.atk} ATK</span>
+                    <span class="stat-chip stat-def">❤️ ${hid.def} DEF</span>
+                  </div>
+                  <div class="ab-name-line">${this.formatAbTitle(hid.abilities)}</div>
+                  <div class="ab-desc-text">${this.formatAbDesc(hid.abilities)}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => CatalogApp.init());
+  </script>
+</body>
+</html>
