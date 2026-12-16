@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'mbtcg-shell-v303';
+const CACHE_SHELL = 'mbtcg-shell-v304';
 const CACHE_MEDIA = 'mbtcg-media-v252';
 
 const PRECACHE_URLS = [

@@ -1285,33 +1285,44 @@ window.Battle = {
 
   computeCardMultiplier(actor, casterUnit, ab) {
     if (!ab || !ab.multMode || ab.multMode === 'none') return 1;
-    const matchEl = ab.targetElement || (casterUnit && casterUnit.element) || null;
+    const matchEls = (Array.isArray(ab.targetElements) && ab.targetElements.length)
+      ? ab.targetElements
+      : (ab.targetElement ? [ab.targetElement] : (casterUnit && casterUnit.element ? [casterUnit.element] : []));
+    const hasMatchEl = (obj) => {
+      if (!matchEls.length) return true;
+      if (obj.type === 'monster' || obj.cardId) return matchEls.some(el => GameState.unitHasElement(obj, el));
+      return matchEls.some(el => (obj.validElements && obj.validElements.includes(el)) || obj.element === el);
+    };
     if (ab.multMode === 'hand') {
       // Count matching element cards currently in actor's hand! (Verified in Video #3 on Redius & Shikara!)
       const cnt = actor.hand.filter(h => {
         const d = CARD_MAP[h.id];
-        if (!d) return false;
-        if (!matchEl) return true;
-        if (d.type === 'monster') return GameState.unitHasElement(d, matchEl);
-        return (d.validElements && d.validElements.includes(matchEl)) || d.element === matchEl;
+        return d && hasMatchEl(d);
       }).length;
       return cnt;
     }
     if (ab.multMode === 'field') {
-      const cnt = actor.lanes.filter(u => u && u.def > 0 && GameState.unitHasElement(u, matchEl)).length;
+      const cnt = actor.lanes.filter(u => u && u.def > 0 && hasMatchEl(u)).length;
       return Math.max(1, cnt);
     }
     return 1;
   },
 
+  matchesAbilityElementFilter(u, ab) {
+    if (!ab || !u) return true;
+    if (Array.isArray(ab.targetElements) && ab.targetElements.length > 0) {
+      return ab.targetElements.some(el => GameState.unitHasElement(u, el));
+    }
+    if (ab.targetElement) {
+      return GameState.unitHasElement(u, ab.targetElement);
+    }
+    return true;
+  },
+
   getValidInteractiveTargets(actor, opp, casterLaneIdx, actorKey, ab) {
     const oppKey = actorKey === 'player' ? 'enemy' : 'player';
     const code = String(ab.targCode || '');
-    const filterEl = (u) => {
-      if (!ab.targetElement) return true;
-      // Only filter friendly targets by groupId element; enemy debuffs with non-electric check handle separately
-      return GameState.unitHasElement(u, ab.targetElement);
-    };
+    const filterEl = (u) => this.matchesAbilityElementFilter(u, ab);
 
     if (code === '11') {
       return [0, 1, 2].filter(l => {
@@ -1334,13 +1345,14 @@ window.Battle = {
       return [0, 1, 2].filter(l => {
         const u = opp.lanes[l];
         if (!u || u.def <= 0) return false;
+        if (!filterEl(u)) return false;
         if (ab.descEN && ab.descEN.toLowerCase().includes('non-electric') && GameState.unitHasElement(u, 'electric')) return false;
         return true;
       }).map(l => ({ side: oppKey, laneIdx: l }));
     }
     if (code === '20') {
-      const e = [0, 1, 2].filter(l => opp.lanes[l] && opp.lanes[l].def > 0).map(l => ({ side: oppKey, laneIdx: l }));
-      const f = [0, 1, 2].filter(l => actor.lanes[l] && actor.lanes[l].def > 0).map(l => ({ side: actorKey, laneIdx: l }));
+      const e = [0, 1, 2].filter(l => opp.lanes[l] && opp.lanes[l].def > 0 && filterEl(opp.lanes[l])).map(l => ({ side: oppKey, laneIdx: l }));
+      const f = [0, 1, 2].filter(l => actor.lanes[l] && actor.lanes[l].def > 0 && filterEl(actor.lanes[l])).map(l => ({ side: actorKey, laneIdx: l }));
       return [...e, ...f];
     }
     return [];
@@ -1360,28 +1372,29 @@ window.Battle = {
 
   resolveAbilityTargets(actor, opp, casterLaneIdx, actorKey, ab) {
     const oppKey = actorKey === 'player' ? 'enemy' : 'player';
-    const matchFriendlyEl = (u) => !ab.targetElement || GameState.unitHasElement(u, ab.targetElement);
+    const matchAllowedEl = (u) => this.matchesAbilityElementFilter(u, ab);
 
     const allFUnits = [0, 1, 2].filter(l => actor.lanes[l] && actor.lanes[l].def > 0)
       .map(l => ({ sideObj: actor, sideKey: actorKey, laneIdx: l, unit: actor.lanes[l] }));
-    const fUnits = allFUnits.filter(x => matchFriendlyEl(x.unit));
-    const eUnits = [0, 1, 2].filter(l => opp.lanes[l] && opp.lanes[l].def > 0)
+    const fUnits = allFUnits.filter(x => matchAllowedEl(x.unit));
+    const allEUnits = [0, 1, 2].filter(l => opp.lanes[l] && opp.lanes[l].def > 0)
       .map(l => ({ sideObj: opp, sideKey: oppKey, laneIdx: l, unit: opp.lanes[l] }));
+    const eUnits = allEUnits.filter(x => matchAllowedEl(x.unit));
 
     const selfEntry = (casterLaneIdx !== null && actor.lanes[casterLaneIdx] && actor.lanes[casterLaneIdx].def > 0)
       ? [{ sideObj: actor, sideKey: actorKey, laneIdx: casterLaneIdx, unit: actor.lanes[casterLaneIdx] }]
       : [];
-    const sameLaneEnemy = (casterLaneIdx !== null && opp.lanes[casterLaneIdx] && opp.lanes[casterLaneIdx].def > 0)
+    const sameLaneEnemy = (casterLaneIdx !== null && opp.lanes[casterLaneIdx] && opp.lanes[casterLaneIdx].def > 0 && matchAllowedEl(opp.lanes[casterLaneIdx]))
       ? [{ sideObj: opp, sideKey: oppKey, laneIdx: casterLaneIdx, unit: opp.lanes[casterLaneIdx] }]
       : [];
 
     const code = String(ab.targCode || '16');
     switch (code) {
-      case '0': return { units: [...allFUnits, ...eUnits], trainers: [{ sideObj: actor, sideKey: actorKey }, { sideObj: opp, sideKey: oppKey }] };
+      case '0': return { units: [...fUnits, ...eUnits], trainers: [{ sideObj: actor, sideKey: actorKey }, { sideObj: opp, sideKey: oppKey }] };
       case '1': return { units: fUnits, trainers: [{ sideObj: actor, sideKey: actorKey }] };
       case '2': return { units: eUnits, trainers: [{ sideObj: opp, sideKey: oppKey }] };
       case '3': return { units: [], trainers: [{ sideObj: actor, sideKey: actorKey }, { sideObj: opp, sideKey: oppKey }] };
-      case '4': return { units: [...allFUnits, ...eUnits], trainers: [] };
+      case '4': return { units: [...fUnits, ...eUnits], trainers: [] };
       case '5': return { units: fUnits, trainers: [] };
       case '6': return { units: eUnits, trainers: [] };
       case '7': return { units: [], trainers: [{ sideObj: actor, sideKey: actorKey }] };
@@ -1766,8 +1779,13 @@ window.Battle = {
             if (window.BattleVFX && !BattleVFX.isHeadless() && casterLaneIdx !== null) {
               const src = BattleVFX.getSlotCenter(actorKey, casterLaneIdx);
               const dst = BattleVFX.getSlotCenter(sideKey, tLane);
-              await BattleVFX.fireProjectile(src, dst, casterUnit ? casterUnit.element : 'electric', { duration: 170 });
-              BattleVFX.spawnImpactBurst(dst, casterUnit ? casterUnit.element : 'electric', { hasArmor: tUnit.shellShield });
+              const castEl = casterUnit ? casterUnit.element : 'electric';
+              const elColor = (ELEMENTS[castEl] && ELEMENTS[castEl].color) || '#ff9100';
+              if (target === units[0]) {
+                BattleVFX.showAbilityBanner(src.x, src.y, ab.icon || '🔥', `${abTitle} (-${dmg})`, elColor);
+              }
+              await BattleVFX.fireProjectile(src, dst, castEl, { duration: 190 });
+              BattleVFX.spawnImpactBurst(dst, castEl, { hasArmor: tUnit.shellShield });
             }
             AudioEngine.play('attack');
             if (tUnit.shellShield) {
@@ -1842,7 +1860,10 @@ window.Battle = {
   async runTurnEndAbilities(sideObj, oppObj, sideKey) {
     for (let l = 0; l < 3; l++) {
       if (sideObj.lanes[l] && sideObj.lanes[l].def > 0) {
+        const hasTurnEnd = (sideObj.lanes[l].abilities || []).some(a => a && a.trigger === 'turn_end');
+        if (hasTurnEnd) this.highlightLane(l, true);
         await this.executeUnitAbilities(sideObj, oppObj, l, sideKey, 'turn_end');
+        if (hasTurnEnd) this.highlightLane(l, false);
       }
     }
   },
@@ -1975,6 +1996,7 @@ window.Battle = {
       }
 
       this.highlightLane(l, true);
+      const hadBlockerBeforeOnAttack = !!(defenderSide.lanes[l] && defenderSide.lanes[l].def > 0);
       await this.executeUnitAbilities(attackerSide, defenderSide, l, attackerKey, 'on_attack');
       atkUnit = attackerSide.lanes[l];
       if (!atkUnit || atkUnit.def <= 0) {
@@ -1989,6 +2011,14 @@ window.Battle = {
         this.hasPassive(atkUnit, 'UNBLOCKABLE') ||
         this.hasPassive(atkUnit, 'MASSUNBLOCKABLE') ||
         (this.hasPassive(atkUnit, 'FLIGHT') && defUnit && !this.hasPassive(defUnit, 'FLIGHT'));
+
+      // Official Combat Rule: If an on_attack ability (e.g. Nature Strike vs Water) destroyed the lane blocker,
+      // that lane's combat is resolved — it does NOT grant an extra free direct hit to the enemy Trainer!
+      if (hadBlockerBeforeOnAttack && !defUnit && !isUnblockable) {
+        this.highlightLane(l, false);
+        await this.sleep(160);
+        continue;
+      }
 
       if (!defUnit || isUnblockable) {
         this.highlightLane(l, false);
